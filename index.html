@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Discord Ban Appeal — Log in with Discord</title>
+  <style>
+    :root{--bg:#0b1020;--card:#0f1724;--accent:#5865F2;--text:#e6eef8}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#071124 0%,#06122a 100%);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{background:var(--card);padding:20px 24px;border-radius:14px;box-shadow:0 6px 30px rgba(5,8,20,.6);display:flex;gap:16px;align-items:center}
+    .brand{display:flex;flex-direction:column;gap:6px}
+    h1{margin:0;font-size:18px;letter-spacing:-0.2px}
+    p{margin:0;font-size:13px;color:rgba(230,238,248,.78)}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:0;background:transparent;color:var(--text);cursor:pointer;font-weight:600;text-decoration:none;transition:transform .08s ease,box-shadow .08s ease}
+    .btn:active{transform:translateY(1px)}
+    .discord{background:linear-gradient(90deg, rgba(88,101,242,0.12), rgba(88,101,242,0.06));padding:8px 12px;border-radius:10px;border:1px solid rgba(88,101,242,.12);box-shadow:0 4px 14px rgba(88,101,242,.06)}
+    .logo{width:20px;height:20px;display:inline-block}
+    @media (max-width:520px){.card{flex-direction:column;align-items:stretch;text-align:center}}
+  </style>
+</head>
+<body>
+  <!--
+    Simple "Log in with Discord" button for a ban appeal page.
+    Replace the href="#REPLACE_WITH_REDIRECT" with your redirect URL (or your OAuth endpoint).
+    If you want the real OAuth flow (recommended for actual login), tell me and I can add a minimal server-side example.
+  -->
+
+  <div class="card" role="region" aria-label="Discord ban appeal login">
+    <div class="brand">
+      <h1>Ban Appeal</h1>
+      <p>Click below to sign in with Discord and submit your appeal.</p>
+    </div>
+
+    <!-- Replace the href value with your redirect URL. -->
+    <a id="discord-login-btn" class="btn discord" href="#REPLACE_WITH_REDIRECT" role="button" aria-label="Log in with Discord">
+      <!-- Discord mark (SVG) -->
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 71 55" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none">
+          <path d="M60.104 4.5C54.904 2 49.252.8 43.416.8 42.34.8 41.264.86 40.196.98 37.372 8.18 35.716 13.7 35.292 16.26 28.768 15.32 22.88 15.32 17.86 16.26 17.436 13.7 15.78 8.18 12.956.98 11.888.86 10.812.8 9.736.8 4.084 2 0 4.5c0 0-2.96 11.18 0 21.64 6.544 7.9 13.06 10.86 13.06 10.86 3.48 2.5 6.86 3.86 10.16 4.34 3.3.48 6.6.32 9.88-.48 6.72-1.52 13.4-6.02 18.64-13.82 2.96-5.28 3.88-10.9 3.64-16.02C66.98 7.66 60.104 4.5 60.104 4.5z" fill="currentColor" opacity=".12"></path>
+          <path d="M51.41 15.8c-3.6-2.52-7.3-3.9-11-4.3.16-.24.32-.5.44-.78 1.96-4.12 3.4-7.4 4-9.16-.96-.08-1.92-.14-2.88-.14-7.28 0-12.92 2.28-17.44 4.04-3.84 1.54-6.68 2.88-8.44 4.04-2.08.2-4.28.5-6.58.9C4.26 13.12 2.46 18.66 3.02 25.38c1.28 6.9 4.06 12.22 7.82 16.06 4.4 4.86 9.46 6.78 14.02 7.22 6.06.6 12.28-.82 18.44-4.76 3.32 1.02 6.76 1.52 10.18 1.52 2.8 0 5.56-.34 8.28-1.04 2.86-.72 5.5-1.9 7.86-3.5 0-.02-.02-.04-.04-.06 1.84-1.12 3.34-2.58 4.42-4.34 2.38-3.88 3.78-8.68 4.06-14.02 0-.02.02-.04.02-.06-6.06-3.46-12.86-5.88-19.96-7.14z" fill="currentColor"></path>
+        </svg>
+      </span>
+
+      <span>Log in with Discord</span>
+    </a>
+  </div>
+
+  <script>
+    // Optional: Small client-side safety check so you notice if you forgot to set the redirect.
+    const btn = document.getElementById('discord-login-btn');
+    if (btn && btn.getAttribute('href') === '#REPLACE_WITH_REDIRECT') {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Reminder: replace the href in the button with your redirect URL before publishing.');
+      });
+    }
+  </script>
+</body>
+</html>
